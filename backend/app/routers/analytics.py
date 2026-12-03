@@ -1,7 +1,8 @@
 """LGU Analytics & Visualizations (Fig. 10). Only anonymized aggregates leave
 this module — no row here can be traced back to a citizen."""
 
-from datetime import date
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Depends, Request
 
@@ -14,7 +15,9 @@ TZ = "Asia/Manila"
 
 
 def month_list(n: int) -> list[str]:
-    today = date.today()
+    # Months follow Philippine time, like the SQL below. date.today() used the server's own
+    # time zone, so for the first hours of a month the newest month was missing from the charts.
+    today = datetime.now(ZoneInfo(TZ)).date()
     y, m = today.year, today.month
     out = []
     for _ in range(n):
