@@ -214,6 +214,9 @@ export function Segmented<T extends string>({ value, onChange, options, label }:
 // ---------------------------------------------------------------------------
 export function Modal({ open, onClose, title, children, footer }: { open: boolean; onClose: () => void; title: string; children: ReactNode; footer?: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
+  // True only when the mouse button went DOWN on the dark backdrop. Selecting text in a field and
+  // letting go outside the box fires a "click" on the backdrop too, which used to close the form.
+  const pressedBackdrop = useRef(false);
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
@@ -225,7 +228,12 @@ export function Modal({ open, onClose, title, children, footer }: { open: boolea
     <dialog
       ref={ref}
       onClose={onClose}
-      onClick={(e) => e.target === ref.current && onClose()}
+      onMouseDown={(e) => { pressedBackdrop.current = e.target === ref.current; }}
+      onClick={(e) => {
+        // Close only on a real backdrop click: pressed AND released on the backdrop.
+        if (pressedBackdrop.current && e.target === ref.current) onClose();
+        pressedBackdrop.current = false;
+      }}
       className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-3xl bg-white p-0 text-gray-900 shadow-2xl ring-1 ring-black/5 backdrop:bg-brand-950/40 backdrop:backdrop-blur-sm dark:bg-[#111814] dark:text-gray-100 dark:ring-white/10"
     >
       <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4 dark:border-white/10">

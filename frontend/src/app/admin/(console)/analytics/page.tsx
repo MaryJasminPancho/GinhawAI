@@ -29,6 +29,11 @@ const HAZARD_LAYERS: { value: HazardLayer; label: string }[] = [
   { value: "worst", label: "Worst hazard" },
   ...HAZARD_FIELDS.map((h) => ({ value: h.key as HazardLayer, label: h.label })),
 ];
+// The PWD ID and the Senior Citizen ID (OSCA) are IDs for a category of person, not aid programs,
+// so the heatmap leaves them out of the program filter and "Programs matched".
+// Assessments are still counted in every total.
+const isPersonCategory = (p: AdminProgram) => /\((PWD|OSCA)\)/i.test(p.program_name);
+
 const LEVEL_NUM: Record<HazardLevel, number> = { none: 0, low: 1, moderate: 2, high: 3 };
 const LEVEL_NAME = ["None", "Low", "Moderate", "High"];
 
@@ -97,7 +102,9 @@ export default function AnalyticsPage() {
   const focusRows = focus ? rows.filter((r) => (r.barangay_code ?? UNTAGGED) === focus) : rows;
   const tiers = byTier(focusRows);
   const trend = byMonth(focusRows, months);
-  const matched = demand ? byProgram(demand, months, focus ?? undefined) : [];
+  const hidden = new Set(programs.filter(isPersonCategory).map((p) => p.program_id));
+  const shownPrograms = programs.filter((p) => !hidden.has(p.program_id));
+  const matched = demand ? byProgram(demand, months, focus ?? undefined).filter((m) => !hidden.has(m.id)) : [];
   const total = sum(rows);
   const trends = useMemo(() => barangayTrends(rows, months), [rows, months]);
   const trendOf = Object.fromEntries(trends.map((t) => [t.code, t]));
@@ -121,7 +128,7 @@ export default function AnalyticsPage() {
         </div>
         <select aria-label="Program" className={`${inputClass} lg:w-64`} value={program} onChange={(e) => setProgram(e.target.value)}>
           <option value="all">All assessments</option>
-          {programs.map((p) => <option key={p.program_id} value={p.program_id}>Matched: {programLabel(programs, p.program_id)}</option>)}
+          {shownPrograms.map((p) => <option key={p.program_id} value={p.program_id}>Matched: {programLabel(programs, p.program_id)}</option>)}
         </select>
       </div>
 
