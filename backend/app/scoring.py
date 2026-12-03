@@ -53,7 +53,7 @@ ATTRIBUTE_LABELS = {
     "not_receiving_similar_assistance": "Not receiving similar government assistance at the same time",
     # TUPAD is for the person who will do the work. The chat's work question is about the household's
     # main earner, so the applicant's own work is checked at the office (DOLE DO 239-23 Sec. 5c, 8).
-    "is_disadvantaged_worker": "You are a disadvantaged worker (no work, not enough work, seasonal, self-employed or informal)",
+    "is_disadvantaged_worker": "You are a disadvantaged worker (displaced, vulnerable or marginalized)",
 }
 
 # The same labels in Filipino and Bisaya, for the citizen's "why" breakdown.
@@ -87,7 +87,7 @@ ATTRIBUTE_LABELS_LOCAL = {
         "physically_fit_for_assigned_task": "Kayang magtrabaho (kailangan lang sa aplikanteng 60 taong gulang pataas)",
         "not_receiving_other_pension": "Walang ibang pensyon (SSS, GSIS, AFP/PNP o beterano)",
         "not_receiving_similar_assistance": "Hindi tumatanggap ng katulad na tulong mula sa gobyerno ngayon",
-        "is_disadvantaged_worker": "Kayo ay disadvantaged na manggagawa (walang trabaho, kulang ang trabaho, seasonal, may sariling negosyo o impormal)",
+        "is_disadvantaged_worker": "Kayo ay disadvantaged na manggagawa (displaced, vulnerable o marginalized)",
     },
     "ceb": {
         "monthly_income": "Binulan nga kita sa pamilya (₱)",
@@ -118,7 +118,7 @@ ATTRIBUTE_LABELS_LOCAL = {
         "physically_fit_for_assigned_task": "Makahimo sa trabaho (kinahanglan ra sa aplikante nga 60 anyos pataas)",
         "not_receiving_other_pension": "Walay laing pensyon (SSS, GSIS, AFP/PNP o beterano)",
         "not_receiving_similar_assistance": "Wala nakadawat og susama nga tabang gikan sa gobyerno karon",
-        "is_disadvantaged_worker": "Ikaw usa ka disadvantaged nga mamumuo (walay trabaho, kulang ang trabaho, seasonal, naay kaugalingong negosyo o impormal)",
+        "is_disadvantaged_worker": "Ikaw usa ka disadvantaged nga mamumuo (displaced, vulnerable o marginalized)",
     },
 }
 
@@ -660,11 +660,12 @@ OFFICE_NOTES = {
         "fil": "Kung may natatanggap nang pensyon ang senior (SSS, GSIS, AFP/PNP o pang-beterano), hindi siya kwalipikado. Kung wala, ihanda na ang mga dokumento sa ibaba.",
         "ceb": "Kung naa nay pensyon ang senior (SSS, GSIS, AFP/PNP o sa beterano), dili siya kwalipikado. Kung wala, andama na ang mga dokumento sa ubos.",
     },
-    # TUPAD: about the person who will work, not the main earner the chat asked about.
+    # TUPAD: about the person who will work, not the main earner the chat asked about. The three
+    # groups are DOLE DO 239-23 Sec. 5(c)'s "disadvantaged workers" (DOLE Region VII validation, Dec 2026).
     "is_disadvantaged_worker": {
-        "en": "TUPAD looks at your own work, not the main earner's. You may join if you have no work or not enough work, or you do seasonal, self-employed or informal work. Only one member of a family can join.",
-        "fil": "Ang tinitingnan ng TUPAD ay ang sarili ninyong trabaho, hindi ang sa pinakamalaki ang kita sa pamilya. Puwede kayong sumali kung wala o kulang ang trabaho ninyo, o seasonal, may sariling negosyo o impormal ang trabaho ninyo. Isang miyembro lang ng pamilya ang puwedeng sumali.",
-        "ceb": "Ang gitan-aw sa TUPAD kay ang imong kaugalingong trabaho, dili ang sa labing dako ang kita sa pamilya. Makaapil ka kung wala o kulang ang imong trabaho, o seasonal, naay kaugalingong negosyo o impormal ang imong trabaho. Usa lang ka miyembro sa pamilya ang makaapil.",
+        "en": "TUPAD looks at your own work, not the main earner's. You may join if you are displaced (you lost your job or livelihood, or don't have enough work), vulnerable (informal or seasonal work with low or unstable pay), or marginalized (left out of jobs, schooling or health services because of poverty, distance, culture or gender). Only one member of a family can join.",
+        "fil": "Ang tinitingnan ng TUPAD ay ang sarili ninyong trabaho, hindi ang sa pinakamalaki ang kita sa pamilya. Puwede kayong sumali kung kayo ay displaced (nawalan ng trabaho o kabuhayan, o kulang ang trabaho), vulnerable (impormal o seasonal na trabaho na maliit o hindi tiyak ang kita), o marginalized (napag-iwanan sa trabaho, pag-aaral o serbisyong pangkalusugan dahil sa kahirapan, layo ng lugar, kultura o kasarian). Isang miyembro lang ng pamilya ang puwedeng sumali.",
+        "ceb": "Ang gitan-aw sa TUPAD kay ang imong kaugalingong trabaho, dili ang sa labing dako ang kita sa pamilya. Makaapil ka kung ikaw displaced (nawad-an og trabaho o panginabuhian, o kulang ang trabaho), vulnerable (impormal o seasonal nga trabaho nga gamay o dili sigurado ang kita), o marginalized (nabiyaan sa trabaho, pag-eskwela o serbisyo sa panglawas tungod sa kakabos, layo sa lugar, kultura o kasarian). Usa lang ka miyembro sa pamilya ang makaapil.",
     },
 }
 # TUPAD's own version: DOLE DO 239-23 Sec. 8 bars government employees but says nothing about
@@ -674,11 +675,12 @@ TUPAD_RULE_NOTE = {
     "fil": "Maaari pa rin kayong hindi tanggapin ng opisina kung nagtatrabaho kayo sa gobyerno.",
     "ceb": "Mahimo gihapon ka nga dili dawaton sa opisina kung nagtrabaho ka sa gobyerno.",
 }
-# TUPAD also counts anyone the government pays a regular honorarium or allowance (DOLE DO 239-23 Sec. 8).
+# TUPAD bars government employees regardless of status (permanent, contractual, project-based), including
+# anyone the government pays a regular honorarium or allowance (DOLE DO 239-23 Sec. 8).
 TUPAD_GOV_NOTE = {
-    "en": " This includes anyone paid a regular honorarium or allowance by the government, like a barangay tanod or health worker.",
-    "fil": " Kasama rito ang sinumang binabayaran ng gobyerno ng regular na honorarium o allowance, gaya ng barangay tanod o health worker.",
-    "ceb": " Apil niini ang bisan kinsa nga gibayran sa gobyerno og regular nga honorarium o allowance, sama sa barangay tanod o health worker.",
+    "en": " This includes permanent, contractual and project-based employees, and anyone paid a regular honorarium or allowance by the government, like a barangay tanod or health worker.",
+    "fil": " Kasama rito ang permanente, contractual at project-based na empleyado, at ang sinumang binabayaran ng gobyerno ng regular na honorarium o allowance, gaya ng barangay tanod o health worker.",
+    "ceb": " Apil niini ang permanente, contractual ug project-based nga empleyado, ug bisan kinsa nga gibayran sa gobyerno og regular nga honorarium o allowance, sama sa barangay tanod o health worker.",
 }
 
 

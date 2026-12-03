@@ -58,10 +58,11 @@ DOC_GUIDE = [
         "fil": "Humingi ng kopya sa opisina pag-apply ninyo.",
         "ceb": "Pangayo og kopya sa opisina inig aplay nimo.",
     }),
+    # TUPAD: seniors (DOLE DO 239-23 Sec. 11), pregnant women and PWDs (DOLE Region VII, Dec 2026).
     (r"fit to work", {
-        "en": "From your local health unit or a private health office.",
-        "fil": "Mula sa local health unit o pribadong health office.",
-        "ceb": "Gikan sa local health unit o pribadong health office.",
+        "en": "Only if the person joining is 60 or older, pregnant, or a person with disability. From your local health unit or a private health office.",
+        "fil": "Kung ang sasali ay 60 taong gulang pataas, buntis, o may kapansanan lang. Mula sa local health unit o pribadong health office.",
+        "ceb": "Kung ang moapil 60 anyos pataas, mabdos, o adunay kakulangan lang. Gikan sa local health unit o pribadong health office.",
     }),
     (r"request for the assistive device", {
         "en": "From the attending doctor at a hospital or clinic, dated within the last 3 months, with the doctor's name, license number and signature.",
