@@ -149,6 +149,13 @@ DOC_GUIDE = [
         "fil": "Hindi ninyo ito ihahanda: isang social worker ang gagawa nito pag-apply ninyo sa social welfare office.",
         "ceb": "Dili nimo kini andamon: usa ka social worker ang mohimo niini inig aplay nimo sa social welfare office.",
     }),
+    # TUPAD: DOLE and its partner fill out the Beneficiary Profile with the worker during profiling
+    # (DOLE DO 239-23 Sec. 10(a), Annex D; DOLE Region VII validation, Dec 2026).
+    (r"beneficiary profile", {
+        "en": "You don't prepare this: DOLE and its partner (your LGU or barangay) fill it out with you during profiling.",
+        "fil": "Hindi ninyo ito ihahanda: ang DOLE at ang partner nito (inyong LGU o barangay) ang sasagot nito kasama ninyo sa profiling.",
+        "ceb": "Dili nimo kini andamon: ang DOLE ug ang partner niini (inyong LGU o barangay) ang mosulat niini uban nimo sa profiling.",
+    }),
     (r"application form", {
         "en": "Given to you at the office when you apply.",
         "fil": "Ibibigay sa inyo sa opisina pag-apply ninyo.",
@@ -186,7 +193,9 @@ YOUR_HALL = {"en": "your barangay hall", "fil": "inyong barangay hall", "ceb": "
 PROGRAM_OFFICE = [
     (r"crisis situations|aics", "DSWD Crisis Intervention Section (AICS)"),
     (r"pantawid|4ps", "DSWD Field Office VII"),
-    (r"tupad|displaced workers", "DOLE Cebu Provincial Field Office"),
+    # Cebu City residents register at the Tri-City Field Office (Cebu, Mandaue, Lapu-Lapu); the
+    # Provincial Field Office covers the province (DOLE Region VII validation form, Dec 2026).
+    (r"tupad|displaced workers", "DOLE Tri-City Field Office (Region VII)"),
     (r"social pension|solo parent", "Cebu City Dept. of Social Welfare and Services"),
 ]
 # The short office name in step 2's title ("Adto sa opisina sa DSWD").
@@ -252,7 +261,7 @@ URGENT = {
              "what": {"en": "Emergency cash help for medical, burial, fire and other crises.", "fil": "Pang-emergency na tulong pinansyal sa pagpapagamot, libing, sunog at iba pa.", "ceb": "Pang-emerhensya nga tabang pinansyal sa pagpatambal, lubong, sunog ug uban pa."}},
     "cswdo": {"office": "Cebu City Dept. of Social Welfare and Services",
               "what": {"en": "City social workers: relief, referrals and help with your papers.", "fil": "Mga social worker ng lungsod: relief, referral at tulong sa mga papeles.", "ceb": "Mga social worker sa siyudad: relief, referral ug tabang sa mga papeles."}},
-    "dole": {"office": "DOLE Cebu Provincial Field Office",
+    "dole": {"office": "DOLE Tri-City Field Office (Region VII)",
              "what": {"en": "Emergency work (TUPAD) and help after losing a job.", "fil": "Pansamantalang trabaho (TUPAD) at tulong pagkatapos mawalan ng trabaho.", "ceb": "Temporaryong trabaho (TUPAD) ug tabang human mawad-an og trabaho."}},
 }
 URGENT_BY_CRISIS = {
