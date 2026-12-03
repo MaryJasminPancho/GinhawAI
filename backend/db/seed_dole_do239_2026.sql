@@ -15,6 +15,17 @@ WHERE d.program_id = p.program_id
   AND p.program_name = 'Tulong Panghanapbuhay sa Ating Disadvantaged/Displaced Workers (TUPAD)'
   AND d.document_name = 'Certification of Fit to Work';
 
+-- Sec. 10(a), 11(b), Annex D: the Profile of TUPAD Beneficiaries is filled out during profiling by
+-- DOLE and its partner (LGU or barangay), not prepared by the citizen (DOLE Region VII validation
+-- form, Dec 2026: "Accomplished Beneficiary Profile upon profiling conducted by DOLE in the brgy/LGU").
+UPDATE document_requirements d SET
+    document_name = 'Accomplished Beneficiary Profile',
+    notes = 'You don''t prepare this: DOLE and its partner (your LGU or barangay) fill it out with you during profiling. [DOLE DO 239-23 Sec. 10(a), Annex D; DOLE Region VII]'
+FROM programs p
+WHERE d.program_id = p.program_id
+  AND p.program_name = 'Tulong Panghanapbuhay sa Ating Disadvantaged/Displaced Workers (TUPAD)'
+  AND d.document_name IN ('Accomplished TUPAD Application Form', 'Accomplished Beneficiary Profile');
+
 -- Sec. 5c, 8: TUPAD is for the person who will do the work. The chat's work question is about the
 -- household's main earner, so it can't decide TUPAD (a jobless member of a household whose main
 -- earner has a regular job would be wrongly turned away). The applicant's own work is checked at

@@ -149,6 +149,13 @@ DOC_GUIDE = [
         "fil": "Hindi ninyo ito ihahanda: isang social worker ang gagawa nito pag-apply ninyo sa social welfare office.",
         "ceb": "Dili nimo kini andamon: usa ka social worker ang mohimo niini inig aplay nimo sa social welfare office.",
     }),
+    # TUPAD: DOLE and its partner fill out the Beneficiary Profile with the worker during profiling
+    # (DOLE DO 239-23 Sec. 10(a), Annex D; DOLE Region VII validation, Dec 2026).
+    (r"beneficiary profile", {
+        "en": "You don't prepare this: DOLE and its partner (your LGU or barangay) fill it out with you during profiling.",
+        "fil": "Hindi ninyo ito ihahanda: ang DOLE at ang partner nito (inyong LGU o barangay) ang sasagot nito kasama ninyo sa profiling.",
+        "ceb": "Dili nimo kini andamon: ang DOLE ug ang partner niini (inyong LGU o barangay) ang mosulat niini uban nimo sa profiling.",
+    }),
     (r"application form", {
         "en": "Given to you at the office when you apply.",
         "fil": "Ibibigay sa inyo sa opisina pag-apply ninyo.",
