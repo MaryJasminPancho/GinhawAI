@@ -38,3 +38,23 @@ FROM programs p
 WHERE c.program_id = p.program_id
   AND p.program_name = 'Tulong Panghanapbuhay sa Ating Disadvantaged/Displaced Workers (TUPAD)'
   AND c.attribute = 'employment_status';
+
+-- Where Cebu City residents register for TUPAD: the DOLE Tri-City Field Office (Cebu City, Mandaue
+-- and Lapu-Lapu); the Provincial Field Office covers the province's districts. Address, hours and
+-- phone from the DOLE Region VII validation form (Dec 2026); DO 239-23 Sec. 12(a) says to apply at
+-- the nearest DOLE Regional/Provincial/Field Office. The name must match PROGRAM_OFFICE in
+-- app/action_plan.py. An old "DOLE Cebu Provincial Field Office" row (dev data) is renamed.
+UPDATE lgu_offices SET
+    office_name = 'DOLE Tri-City Field Office (Region VII)',
+    address = '3rd & 4th Floor, DOLE VII Building, corner Gorordo Ave. and Gen. Maxilom Ave., Cebu City',
+    barangay_code = NULL,
+    contact_number = '(032) 266-2792',
+    operating_hours = 'Mon–Fri, 8:00 AM – 5:00 PM'
+WHERE office_name = 'DOLE Cebu Provincial Field Office'
+  AND NOT EXISTS (SELECT 1 FROM lgu_offices WHERE office_name = 'DOLE Tri-City Field Office (Region VII)');
+
+INSERT INTO lgu_offices (office_name, address, barangay_code, contact_number, operating_hours)
+SELECT 'DOLE Tri-City Field Office (Region VII)',
+       '3rd & 4th Floor, DOLE VII Building, corner Gorordo Ave. and Gen. Maxilom Ave., Cebu City',
+       NULL, '(032) 266-2792', 'Mon–Fri, 8:00 AM – 5:00 PM'
+WHERE NOT EXISTS (SELECT 1 FROM lgu_offices WHERE office_name = 'DOLE Tri-City Field Office (Region VII)');
