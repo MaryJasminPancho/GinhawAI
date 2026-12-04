@@ -6,19 +6,14 @@ schedules, and where to go. Public and read-only; nothing about the citizen is
 asked or stored.
 """
 
-import re
 
 from fastapi import APIRouter, Request
 
+from app.halls import is_barangay_hall
 from app.routers.partners import public_partners
 from app.scoring import DOC_CONDITION_VALUES, _fmt_requirement, _lang, attribute_label, value_label
 
 router = APIRouter()
-
-
-def is_barangay_hall(office_name: str) -> bool:
-    """A barangay hall only serves its own residents, so it is listed only for its barangay."""
-    return bool(re.match(r"(barangay|brgy\.?)\s", office_name, re.I))
 
 
 @router.get("/api/catalog")

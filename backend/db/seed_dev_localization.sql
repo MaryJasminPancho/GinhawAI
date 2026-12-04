@@ -15,6 +15,6 @@ INSERT INTO lgu_offices (office_name, address, barangay_code, contact_number, op
 SELECT v.* FROM (VALUES
   ('Cebu City Dept. of Social Welfare and Services', 'Cebu City Hall, M.C. Briones St., Cebu City', '0730600028', '(032) 255-6984', 'Mon–Fri, 8:00 AM – 5:00 PM'),
   ('DOLE Cebu Provincial Field Office', 'Gen. Maxilom Ave. Ext., Cebu City', '0730600020', '(032) 266-9722', 'Mon–Fri, 8:00 AM – 5:00 PM'),
-  ('Barangay Kalunasan Hall', 'Kalunasan, Cebu City', '0730600034', NULL, 'Mon–Sat, 8:00 AM – 5:00 PM')
+  ('Kalunasan Barangay Hall', 'Kalunasan, Cebu City', '0730600034', NULL, 'Mon–Sat, 8:00 AM – 5:00 PM')
 ) AS v(office_name, address, barangay_code, contact_number, operating_hours)
 WHERE NOT EXISTS (SELECT 1 FROM lgu_offices o WHERE o.office_name = v.office_name);
