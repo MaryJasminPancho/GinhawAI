@@ -48,7 +48,7 @@ function Frame({ lang, title, date, barangay, children }: { lang: Lang; title: s
 }
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
-  return <h3 className="mb-1.5 text-[9pt] font-bold uppercase tracking-wide text-brand-800">{children}</h3>;
+  return <h3 className="mb-1.5 break-after-avoid text-[9pt] font-bold uppercase tracking-wide text-brand-800">{children}</h3>;
 }
 
 function Box({ checked }: { checked: boolean }) {
@@ -78,14 +78,16 @@ function Urgent({ title, contacts }: { title: string; contacts: { name: string; 
   );
 }
 
-/** Printed Action Plan: per program, the papers to get (with tick boxes), where to go, what happens, dates. */
+/** Printed Action Plan: per program, the papers to get (with tick boxes), where to go, what happens, dates.
+ *  A program may run across pages; only its small pieces stay whole (a long program used to jump
+ *  to the next page and leave the first page almost empty). */
 export function PlanPrint({ plan, lang, date, barangay }: { plan: ActionPlan; lang: Lang; date?: string | null; barangay?: string | null }) {
   return (
     <Frame lang={lang} title={t(lang, "planTitle")} date={fmtDate(date, lang)} barangay={barangay}>
       <Urgent title={plan.urgent_title} contacts={plan.urgent} />
-      {plan.programs.map((p, i) => (
-        <section key={p.program_id} className={`break-inside-avoid ${i > 0 ? "border-t border-gray-300 pt-4" : ""}`}>
-          <div className="flex items-baseline justify-between gap-3">
+      {plan.programs.map((p) => (
+        <section key={p.program_id} className="border-t border-gray-300 pt-4">
+          <div className="flex break-after-avoid items-baseline justify-between gap-3">
             <h2 className="text-[13pt] font-bold">{p.program_name}</h2>
             <span className={`shrink-0 rounded border px-2 py-0.5 text-[8.5pt] font-semibold ${STATUS_STYLE[p.status]}`}>{t(lang, STATUS_KEY[p.status])}</span>
           </div>
@@ -97,7 +99,7 @@ export function PlanPrint({ plan, lang, date, barangay }: { plan: ActionPlan; la
               ) : (
                 <ul className="space-y-1.5">
                   {p.documents.map((d) => (
-                    <li key={d.document_name} className="flex gap-2">
+                    <li key={d.document_name} className="flex break-inside-avoid gap-2">
                       <Box checked={d.have} />
                       <div>
                         <p className="font-semibold">
@@ -111,7 +113,7 @@ export function PlanPrint({ plan, lang, date, barangay }: { plan: ActionPlan; la
                 </ul>
               )}
             </li>
-            <li>
+            <li className="break-inside-avoid">
               <SectionTitle>2. {p.go_title ?? plan.labels.go}</SectionTitle>
               {p.office && (
                 <div>
@@ -122,12 +124,12 @@ export function PlanPrint({ plan, lang, date, barangay }: { plan: ActionPlan; la
               )}
               {p.office_note && <p className="mt-1 text-[9.5pt] text-gray-700">{p.office_note}</p>}
             </li>
-            <li>
+            <li className="break-inside-avoid">
               <SectionTitle>3. {plan.labels.there}</SectionTitle>
               <p>{p.what_happens}</p>
             </li>
             {p.schedules.length > 0 && (
-              <li>
+              <li className="break-inside-avoid">
                 <SectionTitle>4. {plan.labels.dates}</SectionTitle>
                 <ul className="space-y-0.5">
                   {p.schedules.map((s) => (
@@ -158,8 +160,8 @@ export function ResultsPrint({ result, lang, have }: { result: Assessment; lang:
       <Urgent title={t(lang, "urgentTitle")} contacts={result.urgent ?? []} />
       {matched.length === 0 && <p>{t(lang, "noPrograms")}</p>}
       {matched.map((p, i) => (
-        <section key={p.program_id} className={`break-inside-avoid ${i > 0 ? "border-t border-gray-300 pt-4" : ""}`}>
-          <div className="flex items-baseline justify-between gap-3">
+        <section key={p.program_id} className={i > 0 ? "border-t border-gray-300 pt-4" : ""}>
+          <div className="flex break-after-avoid items-baseline justify-between gap-3">
             <h2 className="text-[13pt] font-bold">{p.program_name}</h2>
             <span className={`shrink-0 rounded border px-2 py-0.5 text-[8.5pt] font-semibold ${STATUS_STYLE[p.status]}`}>{t(lang, STATUS_KEY[p.status])}</span>
           </div>
@@ -170,7 +172,7 @@ export function ResultsPrint({ result, lang, have }: { result: Assessment; lang:
               <SectionTitle>{t(lang, p.status === "qualified" ? "whyQualified" : "whyPartial")}</SectionTitle>
               <ul className="space-y-1">
                 {p.criteria.map((c) => (
-                  <li key={c.attribute} className="flex gap-2">
+                  <li key={c.attribute} className="flex break-inside-avoid gap-2">
                     <span className="w-4 shrink-0 font-bold">{c.status === "pass" ? "✓" : c.status === "fail" ? "✗" : "?"}</span>
                     <span>
                       <span className="font-semibold">{c.label}</span>
@@ -187,7 +189,7 @@ export function ResultsPrint({ result, lang, have }: { result: Assessment; lang:
               <SectionTitle>{t(lang, "documentsTitle")}</SectionTitle>
               <ul className="space-y-1">
                 {p.documents.map((d) => (
-                  <li key={d.doc_id} className="flex gap-2">
+                  <li key={d.doc_id} className="flex break-inside-avoid gap-2">
                     <Box checked={have.has(d.doc_id)} />
                     <div>
                       <p className="font-semibold">
