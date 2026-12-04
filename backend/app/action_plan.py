@@ -11,6 +11,7 @@ VERIFY with the CSWDO before the defense.
 
 import re
 
+from app.halls import is_barangay_hall
 from app.textfmt import one_per_line
 
 L = ("en", "fil", "ceb")
@@ -275,7 +276,7 @@ URGENT_TITLE = {"en": "Need help right now?", "fil": "Kailangan ng tulong ngayon
 
 
 def _hall_text(offices: list[dict], lang: str) -> tuple[str, dict | None]:
-    hall = next((o for o in offices if re.match(r"(barangay|brgy\.?)\s", o["office_name"], re.I)), None)
+    hall = next((o for o in offices if is_barangay_hall(o["office_name"])), None)
     return (hall["office_name"] if hall else _t(YOUR_HALL, lang)), hall
 
 

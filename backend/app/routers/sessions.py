@@ -23,6 +23,7 @@ from app.ai.ai_parser import extract_entities
 from app.config import INTENT_ENABLED
 from app.routers.citizens import citizen_id_from, load_citizen_profile, save_citizen_assessment, save_citizen_profile
 from app.action_plan import build_plan, localized_doc_notes, urgent_contacts
+from app.halls import is_barangay_hall
 from app.textfmt import one_per_line
 from app.schemas import AssessmentFeedbackIn, DocumentChecksIn, EmailChecklistRequest, EntityPatch, MessageIn, PlanRequest, SessionStart, SmsRequest
 from app.scoring import derive_profile, document_situation, evaluate_program, hazard_notes, rank_programs, score_vulnerability, today_iso
@@ -453,7 +454,7 @@ async def assess(session_id: str, request: Request):
         def schedule_rank(s):
             if home and s["office_barangay"] == home:
                 return 0
-            return 2 if re.match(r"(barangay|brgy\.?)\s", s["office_name"], re.I) else 1
+            return 2 if is_barangay_hall(s["office_name"]) else 1
 
         for e in evaluations:
             e["documents"] = docs_by_program.get(e["program_id"], [])
@@ -475,7 +476,7 @@ async def assess(session_id: str, request: Request):
         here = coords.get(code)
 
         def other_barangay_hall(o):
-            return o["barangay_code"] and o["barangay_code"] != code and re.match(r"(barangay|brgy\.?)\s", o["office_name"], re.I)
+            return o["barangay_code"] and o["barangay_code"] != code and is_barangay_hall(o["office_name"])
 
         def distance(o):
             there = coords.get(o["barangay_code"])

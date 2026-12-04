@@ -21,6 +21,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 
 from app import mailer
+from app.halls import HALL_SQL
 from app.routers.citizens import current_citizen
 from app.scoring import document_situation
 
@@ -110,7 +111,7 @@ async def my_tracker(request: Request, me: dict = Depends(current_citizen)):
             "WHERE s.program_id = ANY($1::uuid[]) AND s.end_date >= $2 "
             "ORDER BY s.program_id, "
             "CASE WHEN $3::text IS NOT NULL AND o.barangay_code = $3 THEN 0 "
-            "WHEN o.office_name ~* '^(barangay|brgy\\.?)\\s' THEN 2 ELSE 1 END, s.start_date;",
+            "WHEN o.office_name ~* " + HALL_SQL + " THEN 2 ELSE 1 END, s.start_date;",
             ids, today(), answers.get("barangay_code"),
         )
     counts = {r["program_id"]: r for r in docs}
